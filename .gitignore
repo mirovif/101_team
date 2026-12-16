@@ -1,0 +1,11 @@
+**/node_modules/
+**/.vercel/
+**/.env
+**/.env.*
+!**/.env.example
+**/*.sqlite
+**/*.sqlite-*
+**/*.log
+**/.DS_Store
+**/Thumbs.db
+.opencode/

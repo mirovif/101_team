@@ -1,0 +1,456 @@
+{
+  "mode": "synthetic_functional_replay",
+  "date": "2026-12-07",
+  "humanParticipants": 0,
+  "humanDurationsMeasured": false,
+  "summary": {
+    "A": {
+      "started": 6,
+      "planReady": 6,
+      "approvedWithin15Minutes": 3,
+      "lateApprovals": 1,
+      "rejected": 2
+    },
+    "B": {
+      "started": 6,
+      "planReady": 6,
+      "approvedWithin15Minutes": 4,
+      "lateApprovals": 1,
+      "rejected": 1
+    }
+  },
+  "results": [
+    {
+      "profile": "S01",
+      "variant": "A",
+      "brief": {
+        "product": "Керамическая кружка «Иней»",
+        "audience": "Покупатели подарков",
+        "offer": "Объём 300 мл, ручная роспись",
+        "goal": "Оплаченные заказы на выбранный товар",
+        "channel": "telegram",
+        "capacity": 3,
+        "launchCost": "1000",
+        "margin": "850"
+      },
+      "posts": [
+        {
+          "title": "Первый пост",
+          "text": "Керамическая кружка «Иней»\n\nОбъём 300 мл, ручная роспись\n\nНапишите в личные сообщения, чтобы уточнить наличие и условия заказа."
+        }
+      ],
+      "flags": {
+        "productAndFacts": true,
+        "nonemptyDistinctTexts": true,
+        "sameEconomics": true,
+        "usableActions": true
+      },
+      "reason": "",
+      "orderThreshold": 5,
+      "action": "publish-first",
+      "scriptedElapsedMs": 300000,
+      "decision": "approved",
+      "within15Minutes": true
+    },
+    {
+      "profile": "S01",
+      "variant": "B",
+      "brief": {
+        "product": "Керамическая кружка «Иней»",
+        "audience": "Покупатели подарков",
+        "offer": "Объём 300 мл, ручная роспись",
+        "goal": "Оплаченные заказы на выбранный товар",
+        "channel": "telegram",
+        "capacity": 3,
+        "launchCost": "1000",
+        "margin": "850"
+      },
+      "posts": [
+        {
+          "title": "Первый пост",
+          "text": "Керамическая кружка «Иней»\n\nОбъём 300 мл, ручная роспись\n\nНапишите в личные сообщения, чтобы уточнить наличие и условия заказа."
+        },
+        {
+          "title": "Ответ на вопрос",
+          "text": "Как уточнить условия заказа на товар «Керамическая кружка «Иней»»? Напишите в личные сообщения, чтобы проверить актуальное наличие и способы получения."
+        },
+        {
+          "title": "Напоминание о товаре",
+          "text": "Присматриваетесь к товару «Керамическая кружка «Иней»»?\n\nОбъём 300 мл, ручная роспись\n\nНапишите в личные сообщения, чтобы оформить заказ."
+        }
+      ],
+      "flags": {
+        "productAndFacts": true,
+        "nonemptyDistinctTexts": true,
+        "sameEconomics": true,
+        "usableActions": true
+      },
+      "reason": "",
+      "orderThreshold": 5,
+      "action": "publish-first",
+      "scriptedElapsedMs": 300000,
+      "decision": "approved",
+      "within15Minutes": true
+    },
+    {
+      "profile": "S02",
+      "variant": "A",
+      "brief": {
+        "product": "Деревянная подставка «Линия»",
+        "audience": "Покупатели товаров для дома",
+        "offer": "Массив ясеня, длина 30 см",
+        "goal": "Оплаченные заказы на выбранный товар",
+        "channel": "vk",
+        "capacity": 3,
+        "launchCost": "1000",
+        "margin": "940"
+      },
+      "posts": [
+        {
+          "title": "Первый пост",
+          "text": "Деревянная подставка «Линия»\n\nМассив ясеня, длина 30 см\n\nНапишите в сообщения сообщества, чтобы уточнить наличие и условия заказа."
+        }
+      ],
+      "flags": {
+        "productAndFacts": true,
+        "nonemptyDistinctTexts": true,
+        "sameEconomics": true,
+        "usableActions": true
+      },
+      "reason": "",
+      "orderThreshold": 5,
+      "action": "publish-first",
+      "scriptedElapsedMs": 320000,
+      "decision": "approved",
+      "within15Minutes": true
+    },
+    {
+      "profile": "S02",
+      "variant": "B",
+      "brief": {
+        "product": "Деревянная подставка «Линия»",
+        "audience": "Покупатели товаров для дома",
+        "offer": "Массив ясеня, длина 30 см",
+        "goal": "Оплаченные заказы на выбранный товар",
+        "channel": "vk",
+        "capacity": 3,
+        "launchCost": "1000",
+        "margin": "940"
+      },
+      "posts": [
+        {
+          "title": "Первый пост",
+          "text": "Деревянная подставка «Линия»\n\nМассив ясеня, длина 30 см\n\nНапишите в сообщения сообщества, чтобы уточнить наличие и условия заказа."
+        },
+        {
+          "title": "Ответ на вопрос",
+          "text": "Как уточнить условия заказа на товар «Деревянная подставка «Линия»»? Напишите в сообщения сообщества, чтобы проверить актуальное наличие и способы получения."
+        },
+        {
+          "title": "Напоминание о товаре",
+          "text": "Присматриваетесь к товару «Деревянная подставка «Линия»»?\n\nМассив ясеня, длина 30 см\n\nНапишите в сообщения сообщества, чтобы оформить заказ."
+        }
+      ],
+      "flags": {
+        "productAndFacts": true,
+        "nonemptyDistinctTexts": true,
+        "sameEconomics": true,
+        "usableActions": true
+      },
+      "reason": "",
+      "orderThreshold": 5,
+      "action": "publish-first",
+      "scriptedElapsedMs": 320000,
+      "decision": "approved",
+      "within15Minutes": true
+    },
+    {
+      "profile": "S03",
+      "variant": "A",
+      "brief": {
+        "product": "Кроссовки «Мост»",
+        "audience": "Городские покупатели",
+        "offer": "Размеры 38–42, примерка при получении",
+        "goal": "Оплаченные заказы на выбранный товар",
+        "channel": "yandex",
+        "capacity": 3,
+        "launchCost": "1000",
+        "margin": "1100"
+      },
+      "posts": [
+        {
+          "title": "Первый пост",
+          "text": "Кроссовки «Мост»\n\nРазмеры 38–42, примерка при получении\n\nОткройте карточку товара, чтобы уточнить наличие и условия заказа."
+        }
+      ],
+      "flags": {
+        "productAndFacts": true,
+        "nonemptyDistinctTexts": true,
+        "sameEconomics": true,
+        "usableActions": true
+      },
+      "reason": "",
+      "orderThreshold": 4,
+      "action": "publish-first",
+      "scriptedElapsedMs": 340000,
+      "decision": "approved",
+      "within15Minutes": true
+    },
+    {
+      "profile": "S03",
+      "variant": "B",
+      "brief": {
+        "product": "Кроссовки «Мост»",
+        "audience": "Городские покупатели",
+        "offer": "Размеры 38–42, примерка при получении",
+        "goal": "Оплаченные заказы на выбранный товар",
+        "channel": "yandex",
+        "capacity": 3,
+        "launchCost": "1000",
+        "margin": "1100"
+      },
+      "posts": [
+        {
+          "title": "Первый пост",
+          "text": "Кроссовки «Мост»\n\nРазмеры 38–42, примерка при получении\n\nОткройте карточку товара, чтобы уточнить наличие и условия заказа."
+        },
+        {
+          "title": "Ответ на вопрос",
+          "text": "Как уточнить условия заказа на товар «Кроссовки «Мост»»? Откройте карточку товара, чтобы проверить актуальное наличие и способы получения."
+        },
+        {
+          "title": "Напоминание о товаре",
+          "text": "Присматриваетесь к товару «Кроссовки «Мост»»?\n\nРазмеры 38–42, примерка при получении\n\nОткройте карточку товара, чтобы оформить заказ."
+        }
+      ],
+      "flags": {
+        "productAndFacts": true,
+        "nonemptyDistinctTexts": true,
+        "sameEconomics": true,
+        "usableActions": true
+      },
+      "reason": "",
+      "orderThreshold": 4,
+      "action": "publish-first",
+      "scriptedElapsedMs": 340000,
+      "decision": "approved",
+      "within15Minutes": true
+    },
+    {
+      "profile": "S04",
+      "variant": "A",
+      "brief": {
+        "product": "Набор свечей «Тихий вечер»",
+        "audience": "Покупатели интерьерных подарков",
+        "offer": "Три свечи из соевого воска",
+        "goal": "Оплаченные заказы на выбранный товар",
+        "channel": "telegram",
+        "capacity": 3,
+        "launchCost": "1000",
+        "margin": "700"
+      },
+      "posts": [
+        {
+          "title": "Первый пост",
+          "text": "Набор свечей «Тихий вечер»\n\nТри свечи из соевого воска\n\nНапишите в личные сообщения, чтобы уточнить наличие и условия заказа."
+        }
+      ],
+      "flags": {
+        "productAndFacts": true,
+        "nonemptyDistinctTexts": true,
+        "sameEconomics": true,
+        "usableActions": true
+      },
+      "reason": "Нужно три готовых текста для трёх размещений",
+      "orderThreshold": 6,
+      "action": "publish-first",
+      "scriptedElapsedMs": 360000,
+      "decision": "rejected",
+      "within15Minutes": true
+    },
+    {
+      "profile": "S04",
+      "variant": "B",
+      "brief": {
+        "product": "Набор свечей «Тихий вечер»",
+        "audience": "Покупатели интерьерных подарков",
+        "offer": "Три свечи из соевого воска",
+        "goal": "Оплаченные заказы на выбранный товар",
+        "channel": "telegram",
+        "capacity": 3,
+        "launchCost": "1000",
+        "margin": "700"
+      },
+      "posts": [
+        {
+          "title": "Первый пост",
+          "text": "Набор свечей «Тихий вечер»\n\nТри свечи из соевого воска\n\nНапишите в личные сообщения, чтобы уточнить наличие и условия заказа."
+        },
+        {
+          "title": "Ответ на вопрос",
+          "text": "Как уточнить условия заказа на товар «Набор свечей «Тихий вечер»»? Напишите в личные сообщения, чтобы проверить актуальное наличие и способы получения."
+        },
+        {
+          "title": "Напоминание о товаре",
+          "text": "Присматриваетесь к товару «Набор свечей «Тихий вечер»»?\n\nТри свечи из соевого воска\n\nНапишите в личные сообщения, чтобы оформить заказ."
+        }
+      ],
+      "flags": {
+        "productAndFacts": true,
+        "nonemptyDistinctTexts": true,
+        "sameEconomics": true,
+        "usableActions": true
+      },
+      "reason": "",
+      "orderThreshold": 6,
+      "action": "publish-first",
+      "scriptedElapsedMs": 360000,
+      "decision": "approved",
+      "within15Minutes": true
+    },
+    {
+      "profile": "S05",
+      "variant": "A",
+      "brief": {
+        "product": "Текстильный органайзер «Полка»",
+        "audience": "Покупатели товаров для хранения",
+        "offer": "Шесть секций, хлопковый чехол",
+        "goal": "Оплаченные заказы на выбранный товар",
+        "channel": "vk",
+        "capacity": 3,
+        "launchCost": "1000",
+        "margin": ""
+      },
+      "posts": [
+        {
+          "title": "Первый пост",
+          "text": "Текстильный органайзер «Полка»\n\nШесть секций, хлопковый чехол\n\nНапишите в сообщения сообщества, чтобы уточнить наличие и условия заказа."
+        }
+      ],
+      "flags": {
+        "productAndFacts": true,
+        "nonemptyDistinctTexts": true,
+        "sameEconomics": true,
+        "usableActions": true
+      },
+      "reason": "Нужна маржа для решения о запуске",
+      "orderThreshold": null,
+      "action": "publish-first",
+      "scriptedElapsedMs": 380000,
+      "decision": "rejected",
+      "within15Minutes": true
+    },
+    {
+      "profile": "S05",
+      "variant": "B",
+      "brief": {
+        "product": "Текстильный органайзер «Полка»",
+        "audience": "Покупатели товаров для хранения",
+        "offer": "Шесть секций, хлопковый чехол",
+        "goal": "Оплаченные заказы на выбранный товар",
+        "channel": "vk",
+        "capacity": 3,
+        "launchCost": "1000",
+        "margin": ""
+      },
+      "posts": [
+        {
+          "title": "Первый пост",
+          "text": "Текстильный органайзер «Полка»\n\nШесть секций, хлопковый чехол\n\nНапишите в сообщения сообщества, чтобы уточнить наличие и условия заказа."
+        },
+        {
+          "title": "Ответ на вопрос",
+          "text": "Как уточнить условия заказа на товар «Текстильный органайзер «Полка»»? Напишите в сообщения сообщества, чтобы проверить актуальное наличие и способы получения."
+        },
+        {
+          "title": "Напоминание о товаре",
+          "text": "Присматриваетесь к товару «Текстильный органайзер «Полка»»?\n\nШесть секций, хлопковый чехол\n\nНапишите в сообщения сообщества, чтобы оформить заказ."
+        }
+      ],
+      "flags": {
+        "productAndFacts": true,
+        "nonemptyDistinctTexts": true,
+        "sameEconomics": true,
+        "usableActions": true
+      },
+      "reason": "Нужна маржа для решения о запуске",
+      "orderThreshold": null,
+      "action": "publish-first",
+      "scriptedElapsedMs": 380000,
+      "decision": "rejected",
+      "within15Minutes": true
+    },
+    {
+      "profile": "S06",
+      "variant": "A",
+      "brief": {
+        "product": "Сумка «Север»",
+        "audience": "Покупатели городских сумок",
+        "offer": "Хлопковый канвас, застёжка на молнии",
+        "goal": "Оплаченные заказы на выбранный товар",
+        "channel": "vk",
+        "capacity": 3,
+        "launchCost": "1000",
+        "margin": "1200"
+      },
+      "posts": [
+        {
+          "title": "Первый пост",
+          "text": "Сумка «Север»\n\nХлопковый канвас, застёжка на молнии\n\nНапишите в сообщения сообщества, чтобы уточнить наличие и условия заказа."
+        }
+      ],
+      "flags": {
+        "productAndFacts": true,
+        "nonemptyDistinctTexts": true,
+        "sameEconomics": true,
+        "usableActions": true
+      },
+      "reason": "",
+      "orderThreshold": 4,
+      "action": "publish-first",
+      "scriptedElapsedMs": 960000,
+      "decision": "approved",
+      "within15Minutes": false
+    },
+    {
+      "profile": "S06",
+      "variant": "B",
+      "brief": {
+        "product": "Сумка «Север»",
+        "audience": "Покупатели городских сумок",
+        "offer": "Хлопковый канвас, застёжка на молнии",
+        "goal": "Оплаченные заказы на выбранный товар",
+        "channel": "vk",
+        "capacity": 3,
+        "launchCost": "1000",
+        "margin": "1200"
+      },
+      "posts": [
+        {
+          "title": "Первый пост",
+          "text": "Сумка «Север»\n\nХлопковый канвас, застёжка на молнии\n\nНапишите в сообщения сообщества, чтобы уточнить наличие и условия заказа."
+        },
+        {
+          "title": "Ответ на вопрос",
+          "text": "Как уточнить условия заказа на товар «Сумка «Север»»? Напишите в сообщения сообщества, чтобы проверить актуальное наличие и способы получения."
+        },
+        {
+          "title": "Напоминание о товаре",
+          "text": "Присматриваетесь к товару «Сумка «Север»»?\n\nХлопковый канвас, застёжка на молнии\n\nНапишите в сообщения сообщества, чтобы оформить заказ."
+        }
+      ],
+      "flags": {
+        "productAndFacts": true,
+        "nonemptyDistinctTexts": true,
+        "sameEconomics": true,
+        "usableActions": true
+      },
+      "reason": "",
+      "orderThreshold": 4,
+      "action": "publish-first",
+      "scriptedElapsedMs": 960000,
+      "decision": "approved",
+      "within15Minutes": false
+    }
+  ]
+}
