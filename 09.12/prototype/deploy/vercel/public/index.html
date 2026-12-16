@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f2e9" />
+    <meta
+      name="description"
+      content="Стратегия продвижения малого бизнеса и готовые публикации на каждый день."
+    />
+    <title>План запуска — ваша кампания</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/03-golos-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/desk.css" />
+    <link rel="stylesheet" href="/variants.css" />
+    <link rel="stylesheet" href="/workspace.css" />
+    <script type="module" src="/desk.mjs"></script>
+  </head>
+  <body data-design="editorial">
+    <a class="skip" href="#main">К содержанию</a>
+    <header class="topbar">
+      <div class="shell">
+        <a class="brand" href="/" aria-label="План запуска, на главную"
+          ><span class="brand-mark" aria-hidden="true"
+            ><i></i><i></i><i></i></span
+          >План запуска</a
+        >
+        <nav aria-label="Основное">
+          <a
+            href="/"
+            class="nav-current"
+            aria-current="page"
+            data-open-tab="calendar"
+            >Моя кампания</a
+          >
+          <a href="/?tab=content" data-open-tab="content">Генерация контента</a>
+          <a href="/?tab=progress" data-open-tab="progress">Прогресс</a>
+        </nav>
+        <button class="button button-dark new-campaign" type="button">
+          <span aria-hidden="true">+</span> Новая кампания
+        </button>
+      </div>
+    </header>
+    <main class="shell" id="main">
+      <section id="campaign-view">
+        <div class="campaign-cover">
+          <div class="cover-copy">
+            <div class="campaign-caption">
+              <span class="status-dot"></span
+              ><span id="campaign-source">Пример кампании</span
+              ><span class="caption-separator">/</span
+              ><span id="campaign-channel">Telegram</span>
+            </div>
+            <h1 id="campaign-title">
+              Маленькая пекарня.<br /><em>Большие планы.</em>
+            </h1>
+            <p id="campaign-description">
+              Знакомим соседей с булочками с кардамоном.<br />Десять дней,
+              десять поводов заглянуть за выпечкой.
+            </p>
+            <div class="cover-meta">
+              <span id="period-label">10 дней</span
+              ><span id="budget-label">5 000 ₽ на продвижение</span
+              ><button id="edit-brief" type="button" class="text-button">
+                Изменить бриф ↗
+              </button>
+            </div>
+          </div>
+          <figure class="cover-image">
+            <img
+              src="/media/bakery.webp"
+              alt="Булочка с кардамоном из примера кампании"
+              width="987"
+              height="1480"
+              fetchpriority="high"
+            />
+            <figcaption>Пекарня у дома · пример</figcaption>
+          </figure>
+        </div>
+        <p id="workspace-context" class="workspace-context" hidden></p>
+        <div class="channel-connection">
+          <div>
+            <strong>Ваш Telegram-канал</strong>
+            <p id="telegram-destination">Канал пока не подключён</p>
+          </div>
+          <details class="channel-setup">
+            <summary>Подключение и публикация</summary>
+            <p id="telegram-notice" class="muted"></p>
+            <ol>
+              <li>
+                Создайте бота через @BotFather и добавьте его администратором
+                своего канала с правом публикации.
+              </li>
+              <li>
+                В настройках проекта задайте TELEGRAM_BOT_TOKEN,
+                TELEGRAM_CHANNEL_ID и закрытый TELEGRAM_PUBLISH_KEY.
+              </li>
+              <li>
+                Введите код публикации ниже. Пост отправится только после
+                нажатия кнопки.
+              </li>
+            </ol>
+            <div class="field">
+              <label for="telegram-publish-key">Код публикации</label
+              ><input
+                id="telegram-publish-key"
+                type="password"
+                autocomplete="off"
+                placeholder="Код из настроек вашего проекта"
+              />
+              <p class="hint">
+                Токен бота хранится на сервере. Этот код защищает отправку в ваш
+                канал.
+              </p>
+            </div>
+          </details>
+        </div>
+        <div class="section-tabs">
+          <div class="tab-list" role="tablist" aria-label="Разделы кампании">
+            <button
+              type="button"
+              role="tab"
+              id="tab-calendar"
+              aria-controls="panel-calendar"
+              aria-selected="true"
+              data-tab="calendar"
+            >
+              Публикации <span id="posts-count">10</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-strategy"
+              aria-controls="panel-strategy"
+              aria-selected="false"
+              tabindex="-1"
+              data-tab="strategy"
+            >
+              Стратегия
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-content"
+              aria-controls="panel-content"
+              aria-selected="false"
+              tabindex="-1"
+              data-tab="content"
+            >
+              Генерация контента
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-progress"
+              aria-controls="panel-progress"
+              aria-selected="false"
+              tabindex="-1"
+              data-tab="progress"
+            >
+              Прогресс
+            </button>
+          </div>
+          <button id="download" type="button" class="text-button">
+            Скачать всё ↓
+          </button>
+        </div>
+        <section
+          id="panel-calendar"
+          class="workspace-grid"
+          role="tabpanel"
+          aria-labelledby="tab-calendar"
+        >
+          <aside class="day-column" aria-label="Дни кампании">
+            <div class="column-heading">
+              <h2>План публикаций</h2>
+              <span id="days-total">10 дней</span>
+            </div>
+            <div id="day-list" class="day-list"></div>
+          </aside>
+          <article
+            class="post-column social-post-preview"
+            aria-labelledby="post-title"
+          >
+            <div class="social-post-header">
+              <span class="social-avatar" aria-hidden="true">П</span>
+              <div class="social-identity">
+                <span id="preview-destination">Предпросмотр публикации</span>
+              </div>
+            </div>
+            <div class="post-meta">
+              <span class="post-day" id="post-day">День 01</span
+              ><span id="post-channel">Telegram</span
+              ><span class="post-kind">Текст публикации</span>
+            </div>
+            <h2 class="post-title" id="post-title">Утро с кардамоном</h2>
+            <p class="post-text" id="post-text">Открываем пример кампании…</p>
+            <div class="post-actions">
+              <button
+                id="publish-telegram"
+                type="button"
+                class="button button-dark"
+                disabled
+              >
+                Опубликовать в Telegram →
+              </button>
+              <button id="copy-post" class="button button-dark" type="button">
+                Скопировать текст ↗</button
+              ><button id="make-video" type="button" class="text-button">
+                Создать контент →
+              </button>
+            </div>
+            <p id="telegram-post-status" class="muted" role="status"></p>
+            <div class="post-note">
+              <span class="note-mark" aria-hidden="true">i</span>
+              <p>
+                Перед публикацией проверьте цену, условия заказа и факты о
+                товаре.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section
+          id="panel-strategy"
+          class="strategy-view"
+          role="tabpanel"
+          aria-labelledby="tab-strategy"
+          hidden
+        >
+          <div>
+            <h2>Как будем продвигать</h2>
+            <p id="strategy-text"></p>
+            <div id="launch-plan" class="launch-plan"></div>
+            <h3>Что отслеживать</h3>
+            <p id="measurement-text">
+              После каждого выхода записывайте обращения и заказы. Сравните
+              результаты размещений, прежде чем тратить резерв.
+            </p>
+            <div id="launch-checks" class="launch-checks" hidden>
+              <h3>Что проверить перед запуском</h3>
+              <ul id="checks-list"></ul>
+            </div>
+          </div>
+          <aside>
+            <h3>Бюджет кампании</h3>
+            <div id="budget-plan"></div>
+            <p id="video-budget-summary" class="muted" hidden></p>
+            <p class="muted">
+              Стоимость размещения согласуйте с площадкой. Отклик и продажи
+              зависят от предложения и аудитории.
+            </p>
+          </aside>
+        </section>
+        <section
+          id="panel-content"
+          class="content-view"
+          role="tabpanel"
+          aria-labelledby="tab-content"
+          hidden
+        >
+          <div class="feature-heading">
+            <div>
+              <h2>Генерация контента</h2>
+              <p>
+                Подготовьте публикацию или короткое видео для выбранного дня.
+              </p>
+            </div>
+            <div class="field content-day-field">
+              <label for="content-day">День кампании</label
+              ><select id="content-day"></select>
+            </div>
+          </div>
+          <div class="content-kinds" role="group" aria-label="Что создаём">
+            <button type="button" data-content-kind="text" aria-pressed="true">
+              Текст поста</button
+            ><button
+              type="button"
+              data-content-kind="video"
+              aria-pressed="false"
+            >
+              ИИ-видео
+            </button>
+          </div>
+          <p id="content-lock" class="feature-notice" hidden>
+            Создайте свою кампанию, чтобы сохранять тексты и добавлять видео в
+            план.
+          </p>
+          <div id="content-text-panel" class="feature-grid">
+            <form id="content-text-form">
+              <div class="field">
+                <label for="content-title">Тема публикации</label
+                ><input id="content-title" maxlength="200" required />
+              </div>
+              <div class="field">
+                <label for="content-text">Текст поста</label
+                ><textarea
+                  id="content-text"
+                  rows="9"
+                  maxlength="2600"
+                  required
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="content-instruction"
+                  >Что изменить? <span>Можно пропустить</span></label
+                ><textarea
+                  id="content-instruction"
+                  rows="2"
+                  maxlength="600"
+                  placeholder="Например, сделать короче и закончить вопросом"
+                ></textarea>
+              </div>
+              <div class="feature-actions">
+                <button
+                  type="submit"
+                  id="generate-content"
+                  class="button button-dark"
+                >
+                  Сгенерировать текст →</button
+                ><button type="button" id="save-content" class="text-button">
+                  Сохранить в план</button
+                ><button type="button" id="copy-content" class="text-button">
+                  Скопировать
+                </button>
+              </div>
+              <p id="content-error" class="field-error" role="alert"></p>
+              <p id="content-status" class="muted" role="status"></p>
+            </form>
+            <aside class="feature-aside">
+              <h3>Под ваш продукт</h3>
+              <p>
+                Генератор использует бриф, выбранную тему и цель кампании.
+                Готовый вариант можно отредактировать и сохранить на этот день.
+              </p>
+              <p class="muted">
+                Перед публикацией проверьте факты, цену и способ заказа.
+              </p>
+            </aside>
+          </div>
+          <div id="content-video-panel" class="feature-grid" hidden>
+            <form id="video-plan-form">
+              <div class="field">
+                <label for="video-prompt">Что показать в ролике?</label
+                ><textarea
+                  id="video-prompt"
+                  rows="6"
+                  maxlength="4000"
+                  required
+                  placeholder="Крупный план продукта, затем общий план. Подтверждённые особенности из брифа."
+                ></textarea>
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label for="video-ratio">Формат кадра</label
+                  ><select id="video-ratio">
+                    <option value="9:16">Вертикальный · 9:16</option>
+                    <option value="1:1">Квадратный · 1:1</option>
+                    <option value="16:9">Горизонтальный · 16:9</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="video-limit">Лимит в плане, ₽</label
+                  ><input
+                    id="video-limit"
+                    type="number"
+                    min="1"
+                    max="7000"
+                    step="0.01"
+                    value="80"
+                    required
+                    inputmode="decimal"
+                  />
+                  <p class="hint">
+                    Эта сумма резервируется из бюджета кампании.
+                  </p>
+                </div>
+              </div>
+              <p class="video-spec">
+                Higgsfield · короткий ролик, 5 секунд · экономное разрешение
+                480P
+              </p>
+              <div class="feature-actions">
+                <button
+                  type="submit"
+                  id="plan-video"
+                  class="button button-dark"
+                >
+                  Добавить видео в план →</button
+                ><button type="button" id="download-video" class="text-button">
+                  Скачать видеобриф ↓
+                </button>
+              </div>
+              <p id="video-error" class="field-error" role="alert"></p>
+              <p id="video-message" class="muted" role="status"></p>
+            </form>
+            <aside class="feature-aside">
+              <h3>Подключение Higgsfield</h3>
+              <p id="video-provider-status">Проверяем подключение API…</p>
+              <p id="video-estimate" class="muted"></p>
+              <p class="muted">
+                Для отправки роликов нужны серверный API-ключ и баланс
+                Higgsfield. Планирование и подготовка брифа доступны сейчас.
+              </p>
+              <a
+                class="provider-docs"
+                href="https://higgsfield.ai/creator-hub/help-center/integrations/what-is-the-higgsfield-api"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Как работает API Higgsfield ↗</a
+              >
+            </aside>
+          </div>
+          <div class="planned-section">
+            <h3>Видео в кампании</h3>
+            <p id="video-plans-empty" class="muted">
+              Выберите день и добавьте короткий ролик к публикации.
+            </p>
+            <div id="video-plans"></div>
+          </div>
+        </section>
+        <section
+          id="panel-progress"
+          class="progress-view"
+          role="tabpanel"
+          aria-labelledby="tab-progress"
+          hidden
+        >
+          <div class="feature-heading">
+            <div>
+              <h2>Как идут дела?</h2>
+              <p>
+                Отмечайте результаты за конкретный день. По ним скорректируем
+                следующие шаги.
+              </p>
+            </div>
+          </div>
+          <p id="progress-lock" class="feature-notice" hidden>
+            Создайте свою кампанию, чтобы сохранять результаты и обновлять
+            стратегию.
+          </p>
+          <div class="feature-grid">
+            <form id="progress-form">
+              <div class="field">
+                <label for="report-day">За какой день отчитываемся?</label
+                ><select id="report-day"></select>
+              </div>
+              <div class="report-counts">
+                <div class="field">
+                  <label for="report-orders">Заказы</label
+                  ><input
+                    id="report-orders"
+                    type="number"
+                    min="0"
+                    max="1000000"
+                    inputmode="numeric"
+                    placeholder="Нет данных"
+                  />
+                </div>
+                <div class="field">
+                  <label for="report-inquiries">Обращения</label
+                  ><input
+                    id="report-inquiries"
+                    type="number"
+                    min="0"
+                    max="1000000"
+                    inputmode="numeric"
+                    placeholder="Нет данных"
+                  />
+                </div>
+                <div class="field">
+                  <label for="report-visits">Визиты</label
+                  ><input
+                    id="report-visits"
+                    type="number"
+                    min="0"
+                    max="1000000"
+                    inputmode="numeric"
+                    placeholder="Нет данных"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="report-spend"
+                  >Потрачено на размещения за этот день, ₽</label
+                ><input
+                  id="report-spend"
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  step="0.01"
+                  inputmode="decimal"
+                  placeholder="Нет данных"
+                />
+                <p class="hint">
+                  Лимиты на ИИ-видео учитываются отдельно. Если ничего не
+                  потратили, укажите 0.
+                </p>
+              </div>
+              <div class="field">
+                <label for="report-note">Что заметили?</label
+                ><textarea
+                  id="report-note"
+                  rows="3"
+                  maxlength="1200"
+                  placeholder="Например, спрашивают о цене, но до заказа пока не доходят"
+                ></textarea>
+              </div>
+              <div class="feature-actions">
+                <button
+                  type="submit"
+                  id="save-progress"
+                  class="button button-dark"
+                >
+                  Сохранить день →
+                </button>
+              </div>
+              <p class="hint">
+                Повторная запись за день заменит предыдущую. Пустое поле
+                означает, что данных пока нет.
+              </p>
+              <p id="progress-error" class="field-error" role="alert"></p>
+            </form>
+            <aside class="feature-aside">
+              <h3>Результаты кампании</h3>
+              <dl id="progress-summary" class="progress-summary"></dl>
+              <button
+                type="button"
+                id="optimize-plan"
+                class="button button-dark"
+              >
+                Обновить план по результатам →
+              </button>
+              <p id="optimization-status" class="muted" role="status"></p>
+              <p class="muted">
+                Обновим стратегию и посты для будущих дней. Отмеченные дни
+                остаются в истории.
+              </p>
+              <section
+                id="optimization-note"
+                class="optimization-note"
+                hidden
+              ></section>
+            </aside>
+          </div>
+          <div class="planned-section">
+            <h3>История по дням</h3>
+            <p id="progress-empty" class="muted">
+              Начните с первого результата. Даже нулевой отклик помогает выбрать
+              следующий шаг.
+            </p>
+            <div class="table-scroll">
+              <table class="progress-table">
+                <thead>
+                  <tr>
+                    <th>День</th>
+                    <th>Заказы</th>
+                    <th>Обращения</th>
+                    <th>Визиты</th>
+                    <th>Расходы</th>
+                    <th>Комментарий</th>
+                    <th>Действие</th>
+                  </tr>
+                </thead>
+                <tbody id="progress-history"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <div class="campaign-footer">
+          <span id="storage-status">Пример для знакомства с сервисом</span
+          ><button id="share-campaign" class="text-button" type="button" hidden>
+            Скопировать ссылку на кампанию ↗</button
+          ><button id="show-example" class="text-button" type="button">
+            Открыть пример
+          </button>
+        </div>
+      </section>
+      <section
+        class="brief-view"
+        id="brief-view"
+        aria-labelledby="brief-title"
+        hidden
+      >
+        <button class="text-button" id="close-brief" type="button">
+          ← К кампании
+        </button>
+        <div class="brief-layout">
+          <div class="brief-intro">
+            <h1 id="brief-title">Расскажите<br /><em>о своём деле.</em></h1>
+            <p>
+              Четыре коротких шага, чтобы план учитывал ваших покупателей,
+              способ заказа и возможности.
+            </p>
+            <ol class="brief-progress">
+              <li aria-current="step" id="progress-1">Продукт</li>
+              <li id="progress-2">Покупатели</li>
+              <li id="progress-3">Путь к заказу</li>
+              <li id="progress-4">Цель и ресурсы</li>
+            </ol>
+          </div>
+          <form id="brief-form" novalidate>
+            <fieldset id="brief-step-1" data-step="1">
+              <legend>Что будем продвигать?</legend>
+              <div class="field">
+                <label for="product">Что вы продаёте?</label
+                ><input
+                  id="product"
+                  name="product"
+                  required
+                  maxlength="200"
+                  placeholder="Например, набор булочек с кардамоном"
+                />
+                <p class="field-error" id="error-product"></p>
+              </div>
+              <div class="field">
+                <label for="price">Сколько стоит один товар или заказ, ₽?</label
+                ><input
+                  id="price"
+                  name="price"
+                  type="number"
+                  inputmode="decimal"
+                  min="0.01"
+                  max="1000000000"
+                  step="0.01"
+                  required
+                  placeholder="640"
+                />
+                <p class="field-error" id="error-price"></p>
+              </div>
+              <div class="field">
+                <label for="details"
+                  >За что покупатели выбирают вас?
+                  <span>Можно пропустить</span></label
+                ><textarea
+                  id="details"
+                  name="details"
+                  maxlength="1200"
+                  rows="3"
+                  placeholder="Что входит в предложение и чем вы отличаетесь"
+                ></textarea>
+                <p class="hint">
+                  Укажите особенности, которые можете подтвердить. Если пока не
+                  знаете, оставьте поле пустым.
+                </p>
+                <p class="field-error" id="error-details"></p>
+              </div>
+              <div class="form-actions">
+                <span class="step-counter">Шаг 1 из 4</span
+                ><button
+                  id="next-step"
+                  type="button"
+                  class="button button-dark"
+                  data-next="2"
+                >
+                  К покупателям →
+                </button>
+              </div>
+            </fieldset>
+            <fieldset id="brief-step-2" data-step="2" hidden>
+              <legend>Кого хотим заинтересовать?</legend>
+              <div class="field">
+                <label for="audience">Кто покупает и в какой ситуации?</label
+                ><textarea
+                  id="audience"
+                  name="audience"
+                  required
+                  maxlength="400"
+                  rows="3"
+                  placeholder="Жители района, которые берут выпечку к завтраку"
+                ></textarea>
+                <p class="hint">
+                  Опишите знакомого вам покупателя и повод для покупки.
+                </p>
+                <p class="field-error" id="error-audience"></p>
+              </div>
+              <div class="field">
+                <label for="location">Где находятся ваши покупатели?</label
+                ><input
+                  id="location"
+                  name="location"
+                  required
+                  maxlength="300"
+                  placeholder="Москва, район Сокол. Или вся Россия, онлайн"
+                />
+                <p class="field-error" id="error-location"></p>
+              </div>
+              <details class="brief-extra">
+                <summary>Вопросы и сомнения покупателей</summary>
+                <div class="field">
+                  <label for="customerConcern"
+                    >Что мешает решиться на покупку?
+                    <span>Можно пропустить</span></label
+                  ><textarea
+                    id="customerConcern"
+                    name="customerConcern"
+                    maxlength="600"
+                    rows="3"
+                    placeholder="Часто спрашивают, можно ли забрать заказ до работы"
+                  ></textarea>
+                  <p class="hint">
+                    Возьмите реальный вопрос из переписки или разговора.
+                  </p>
+                  <p class="field-error" id="error-customerConcern"></p>
+                </div>
+              </details>
+              <div class="form-actions">
+                <button
+                  id="previous-step"
+                  class="text-button"
+                  type="button"
+                  data-previous="1"
+                >
+                  ← Назад</button
+                ><button class="button button-dark" type="button" data-next="3">
+                  К способу заказа →
+                </button>
+              </div>
+            </fieldset>
+            <fieldset id="brief-step-3" data-step="3" hidden>
+              <legend>Как человек станет клиентом?</legend>
+              <div class="field">
+                <label for="orderPath"
+                  >Как у вас оформить заказ или связаться с вами?</label
+                ><textarea
+                  id="orderPath"
+                  name="orderPath"
+                  required
+                  maxlength="500"
+                  rows="3"
+                  placeholder="Написать @pekarnya в Telegram и забрать заказ на Соколе"
+                ></textarea>
+                <p class="hint">
+                  Можно указать ссылку, контакт или понятную инструкцию для
+                  покупателя.
+                </p>
+                <p class="field-error" id="error-orderPath"></p>
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label for="channel">Где будем публиковать?</label
+                  ><select id="channel" name="channel">
+                    <option value="telegram">Telegram</option>
+                    <option value="vk">ВКонтакте</option>
+                    <option value="yandex">
+                      Яндекс Карты / карточка бизнеса
+                    </option>
+                  </select>
+                  <p class="field-error" id="error-channel"></p>
+                </div>
+                <div class="field">
+                  <label for="channelState"
+                    >На этой площадке уже есть ваша аудитория?</label
+                  ><select id="channelState" name="channelState" required>
+                    <option value="">Выберите ответ</option>
+                    <option value="existing">
+                      Да, есть страница и подписчики
+                    </option>
+                    <option value="new">Начинаем с нуля</option>
+                    <option value="unknown">Пока не знаю</option>
+                  </select>
+                  <p class="field-error" id="error-channelState"></p>
+                </div>
+              </div>
+              <details class="brief-extra">
+                <summary>Материалы для продвижения</summary>
+                <div class="field">
+                  <label for="resources"
+                    >Что уже готово? <span>Можно пропустить</span></label
+                  ><textarea
+                    id="resources"
+                    name="resources"
+                    maxlength="600"
+                    rows="3"
+                    placeholder="Фото товара с телефона, отзывы, договорённость с соседней кофейней"
+                  ></textarea>
+                  <p class="hint">
+                    Укажите то, что действительно можно использовать.
+                  </p>
+                  <p class="field-error" id="error-resources"></p>
+                </div>
+              </details>
+              <div class="form-actions">
+                <button class="text-button" type="button" data-previous="2">
+                  ← Назад</button
+                ><button class="button button-dark" type="button" data-next="4">
+                  К цели и бюджету →
+                </button>
+              </div>
+            </fieldset>
+            <fieldset id="brief-step-4" data-step="4" hidden>
+              <legend>Какой результат нужен?</legend>
+              <div class="field-pair goal-fields">
+                <div class="field">
+                  <label for="objective">Что сейчас важнее?</label
+                  ><select id="objective" name="objective">
+                    <option value="orders">Получить заказы</option>
+                    <option value="inquiries">Получить обращения</option>
+                    <option value="visits">Привести людей в точку</option>
+                  </select>
+                  <p class="field-error" id="error-objective"></p>
+                </div>
+                <div class="field">
+                  <label for="quantity" id="quantity-label"
+                    >Сколько заказов хотите получить?</label
+                  ><input
+                    id="quantity"
+                    name="quantity"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    max="1000000"
+                    required
+                    placeholder="25"
+                  />
+                  <p class="hint">Это цель на весь период.</p>
+                  <p class="field-error" id="error-quantity"></p>
+                </div>
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label for="budget">Бюджет на продвижение, ₽</label
+                  ><input
+                    id="budget"
+                    name="budget"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="7000"
+                    step="0.01"
+                    value="5000"
+                    required
+                  />
+                  <p class="hint">От 0 до 7 000 ₽ на всю кампанию</p>
+                  <p class="field-error" id="error-budget"></p>
+                </div>
+                <div class="field">
+                  <label for="days">На сколько дней готовим план?</label
+                  ><select id="days" name="days"></select>
+                  <p class="hint">Один готовый пост на каждый день</p>
+                  <p class="field-error" id="error-days"></p>
+                </div>
+              </div>
+              <details class="brief-extra" id="resource-details">
+                <summary>Текущие результаты, время и возможности</summary>
+                <div class="field">
+                  <label for="currentVolume" id="baseline-label"
+                    >Сколько заказов обычно получаете за такой же период?</label
+                  ><input
+                    id="currentVolume"
+                    name="currentVolume"
+                    type="number"
+                    min="0"
+                    max="1000000"
+                    inputmode="numeric"
+                    placeholder="Оставьте пустым, если пока не считали"
+                  />
+                  <p class="field-error" id="error-currentVolume"></p>
+                </div>
+                <div class="field-pair">
+                  <div class="field">
+                    <label for="capacity"
+                      >Сколько заказов сможете выполнить за весь период?</label
+                    ><input
+                      id="capacity"
+                      name="capacity"
+                      type="number"
+                      min="1"
+                      max="1000000"
+                      inputmode="numeric"
+                      placeholder="Например, 40"
+                    />
+                    <p class="field-error" id="error-capacity"></p>
+                  </div>
+                  <div class="field">
+                    <label for="timeMinutes"
+                      >Сколько времени есть на продвижение в день?</label
+                    ><select id="timeMinutes" name="timeMinutes">
+                      <option value="">Пока не знаю</option>
+                      <option value="15">15 минут</option>
+                      <option value="30">30 минут</option>
+                      <option value="60">Один час</option>
+                      <option value="120">Два часа</option>
+                    </select>
+                    <p class="field-error" id="error-timeMinutes"></p>
+                  </div>
+                </div>
+                <p class="hint">
+                  Эти ответы помогут подобрать посильный план. Их можно
+                  пропустить.
+                </p>
+              </details>
+              <div class="form-actions">
+                <button class="text-button" type="button" data-previous="3">
+                  ← Назад</button
+                ><button type="submit" class="button button-dark" id="generate">
+                  Собрать кампанию →
+                </button>
+              </div>
+            </fieldset>
+            <div
+              id="generation-status"
+              class="generation-status"
+              role="status"
+              hidden
+            >
+              <div class="loading-line"></div>
+              <p>
+                Продумываем стратегию и пишем публикации.<br />Это займёт до
+                минуты.
+              </p>
+            </div>
+            <p id="form-error" class="field-error" role="alert"></p>
+          </form>
+        </div>
+      </section>
+      <footer class="site-footer">
+        <span>План запуска</span
+        ><span>Продвижение, которое по силам малому бизнесу.</span
+        ><button class="text-button new-campaign" type="button">
+          Создать кампанию ↗
+        </button>
+      </footer>
+    </main>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <noscript
+      ><p class="shell">
+        Для брифа и переключения публикаций включите JavaScript в браузере.
+      </p></noscript
+    >
+  </body>
+</html>

@@ -1,0 +1,360 @@
+/* Alternative compositions drafted with DeepSeek, adapted to the shared workspace. */
+.campaign-cover.without-photo {
+  grid-template-columns: 1fr;
+  padding-block: 42px;
+}
+.without-photo h1 {
+  max-width: 23ch;
+}
+.variant-stage-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 15px 0 10px;
+}
+body[data-design="archive"] {
+  --paper: #fdfaf9;
+  --ink: #2c3341;
+  --accent: #305ec0;
+  --line: #cbd1dd;
+  --wash: #edf0f7;
+  --muted: #606b80;
+}
+body[data-design="archive"] h1,
+body[data-design="archive"] .post-title {
+  font-family: var(--sans);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+body[data-design="archive"] h1 {
+  font-size: 43px;
+  line-height: 1.12;
+}
+body[data-design="archive"] h1 em {
+  font-style: normal;
+}
+body[data-design="archive"] .workspace-grid {
+  grid-template-columns: 45% minmax(0, 1fr);
+}
+body[data-design="archive"] .day-row {
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 13px 10px;
+}
+body[data-design="archive"] .day-number,
+body[data-design="archive"] .post-day {
+  font-family: "Courier New", monospace;
+}
+body[data-design="archive"] .day-row[aria-current="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+body[data-design="archive"] .day-row[aria-current="true"] .day-number {
+  color: #fff;
+}
+body[data-design="archive"] .post-column {
+  padding-left: 35px;
+}
+body[data-design="archive"] .post-title {
+  font-size: 26px;
+}
+
+body[data-design="studio"] {
+  --paper: #e7e6e3;
+  --ink: #211b18;
+  --accent: #ad4705;
+  --line: #c9c6c1;
+  --wash: #f6f4f0;
+  --muted: #6d625a;
+}
+body[data-design="studio"] h1,
+body[data-design="studio"] .post-title {
+  font-family: var(--sans);
+  font-weight: 600;
+}
+body[data-design="studio"] h1 {
+  font-size: 43px;
+  letter-spacing: -0.04em;
+}
+body[data-design="studio"] h1 em {
+  font-style: normal;
+}
+body[data-design="studio"] .workspace-grid {
+  grid-template-columns: 1fr;
+}
+body[data-design="studio"] .day-column {
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+  padding-right: 0;
+}
+body[data-design="studio"] #day-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+body[data-design="studio"] .variant-stage {
+  min-width: 0;
+}
+body[data-design="studio"] .variant-stage-title {
+  margin: 0 0 13px;
+}
+body[data-design="studio"] .day-row {
+  background: var(--wash);
+  margin-bottom: 9px;
+  min-height: 74px;
+  padding: 14px;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+body[data-design="studio"] .day-row[aria-current="true"] {
+  background: #211b18;
+  color: #fff4ea;
+}
+body[data-design="studio"] .day-row[aria-current="true"] .day-number {
+  color: #f39458;
+}
+body[data-design="studio"] .day-title {
+  flex: 1;
+}
+body[data-design="studio"] .day-excerpt {
+  display: block;
+  width: 100%;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+body[data-design="studio"] .day-row[aria-current="true"] .day-excerpt {
+  color: #dfd3cb;
+}
+body[data-design="studio"] .post-column {
+  padding: 30px 32px 35px;
+  background: var(--wash);
+  margin: 26px 0;
+}
+body[data-design="studio"] .post-title {
+  color: var(--accent);
+}
+body[data-design="studio"] .post-text {
+  max-width: 75ch;
+}
+
+body[data-design="garden"] {
+  --paper: #fcfbf7;
+  --ink: #24291e;
+  --accent: #52602b;
+  --line: #d5d9c8;
+  --wash: #e9eddf;
+  --muted: #636c57;
+}
+body[data-design="garden"] h1,
+body[data-design="garden"] .post-title {
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+body[data-design="garden"] h1 {
+  font-size: 43px;
+}
+body[data-design="garden"] h1 em {
+  font-style: normal;
+}
+body[data-design="garden"] .workspace-grid {
+  grid-template-columns: 30% minmax(0, 1fr);
+}
+body[data-design="garden"] .day-column {
+  border-right: 0;
+}
+body[data-design="garden"] #day-list {
+  border-left: 1px solid #9ba358;
+  padding-left: 13px;
+}
+body[data-design="garden"] .variant-stage-title {
+  color: var(--accent);
+  margin-top: 0;
+  padding-top: 16px;
+}
+body[data-design="garden"] .day-row {
+  padding: 11px 9px;
+  margin-bottom: 4px;
+}
+body[data-design="garden"] .post-column {
+  background: #f0f2e7;
+  padding: 32px;
+  margin: 27px 0;
+  border-radius: 12px;
+}
+body[data-design="garden"] .post-title {
+  font-size: 30px;
+}
+body[data-design="garden"] .cover-image {
+  border-radius: 100px 100px 0 0;
+}
+
+body[data-design="poster"] {
+  --paper: #611609;
+  --ink: #eeda8f;
+  --accent: #eeda8f;
+  --line: #9a4935;
+  --wash: #772719;
+  --muted: #dcb4a2;
+}
+body[data-design="poster"] h1 {
+  font-size: 49px;
+  letter-spacing: -0.03em;
+}
+body[data-design="poster"] .workspace-grid {
+  display: block;
+}
+body[data-design="poster"] .day-column {
+  border-right: 0;
+  padding-right: 0;
+}
+body[data-design="poster"] #day-list {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  gap: 12px;
+  padding-bottom: 10px;
+}
+body[data-design="poster"] .day-row {
+  flex: 0 0 175px;
+  min-height: 74px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: var(--wash);
+  color: var(--ink);
+}
+body[data-design="poster"] .day-row[aria-current="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+body[data-design="poster"] .day-row[aria-current="true"] .day-number {
+  color: var(--paper);
+}
+body[data-design="poster"] .post-column {
+  padding: 34px 40px;
+  background: #eeda8f;
+  color: #3e1a0f;
+  margin-bottom: 28px;
+}
+body[data-design="poster"] .post-column .post-day {
+  color: #611609;
+}
+body[data-design="poster"] .post-meta,
+body[data-design="poster"] .post-note {
+  color: #745132;
+}
+body[data-design="poster"] .post-note {
+  border-color: #bca867;
+}
+body[data-design="poster"] .post-title {
+  font-size: 38px;
+  max-width: 24ch;
+}
+body[data-design="poster"] .post-actions .button {
+  background: #611609;
+  color: #eeda8f;
+}
+body[data-design="poster"] .post-actions .text-button {
+  color: #611609;
+}
+body[data-design="poster"] .button-dark:hover {
+  background: #f8eab6;
+  color: #611609;
+}
+body[data-design="poster"] input,
+body[data-design="poster"] textarea,
+body[data-design="poster"] select {
+  border-color: #bd816b;
+}
+body[data-design="poster"] select option {
+  background: #611609;
+  color: #eeda8f;
+}
+body[data-design="poster"] input::placeholder,
+body[data-design="poster"] textarea::placeholder {
+  color: #dcb4a2;
+}
+body[data-design="poster"] .field-error {
+  color: #ffceba;
+}
+
+@media (max-width: 1000px) {
+  body[data-design="archive"] h1,
+  body[data-design="studio"] h1,
+  body[data-design="garden"] h1 {
+    font-size: 36px;
+  }
+  body[data-design="poster"] h1 {
+    font-size: 40px;
+  }
+}
+@media (max-width: 760px) {
+  body[data-design] .campaign-cover.without-photo {
+    padding-block: 30px;
+  }
+  body[data-design="archive"] h1,
+  body[data-design="studio"] h1,
+  body[data-design="garden"] h1 {
+    font-size: 29px;
+  }
+  body[data-design="poster"] h1 {
+    font-size: 31px;
+  }
+  body[data-design="archive"] .workspace-grid,
+  body[data-design="garden"] .workspace-grid {
+    display: flex;
+  }
+  body[data-design="archive"] .post-column {
+    padding: 25px 0;
+  }
+  body[data-design="archive"] .day-row {
+    border: 0;
+  }
+  body[data-design="studio"] #day-list {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+  }
+  body[data-design="studio"] .variant-stage {
+    flex: 0 0 78%;
+  }
+  body[data-design="studio"] .day-row {
+    width: 100%;
+    flex-direction: row;
+  }
+  body[data-design="studio"] .post-column {
+    padding: 25px 20px;
+    margin-top: 0;
+  }
+  body[data-design="garden"] #day-list {
+    border-left: 0;
+    padding: 0;
+    gap: 13px;
+  }
+  body[data-design="garden"] .variant-stage {
+    flex: 0 0 80%;
+  }
+  body[data-design="garden"] .day-row {
+    width: 100%;
+    flex-direction: row;
+    min-height: 40px;
+  }
+  body[data-design="garden"] .post-column {
+    padding: 24px 20px;
+    margin-block: 0 25px;
+  }
+  body[data-design="garden"] .post-title {
+    font-size: 26px;
+  }
+  body[data-design="poster"] .post-column {
+    padding: 25px 20px;
+  }
+  body[data-design="poster"] .post-title {
+    font-size: 29px;
+  }
+  body[data-design="poster"] .day-row {
+    flex-basis: 155px;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "outputDirectory": "deploy/vercel/public",
+  "buildCommand": "",
+  "installCommand": "npm ci --omit=dev",
+  "functions": {
+    "api/campaign.mjs": { "maxDuration": 60 },
+    "api/content.mjs": { "maxDuration": 60 },
+    "api/progress.mjs": { "maxDuration": 60 },
+    "api/telegram.mjs": { "maxDuration": 60 }
+  }
+}

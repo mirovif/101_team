@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>План запуска — пилот контент-фабрики</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>План запуска</h1>
+      <p class="lead">Подготовьте продвижение одного товара за 15 минут. Участие в проверке бесплатное. Пробная цена заказа в расчёте — 2 990 ₽.</p>
+    </header>
+    <main class="workspace">
+      <section class="panel form-panel" aria-labelledby="pilot-title">
+        <h2 id="pilot-title">Бриф товара</h2>
+        <p id="pilot-intro">Используйте код приглашения. Вводите только общие сведения о товаре. На проверке фиксируются шаги и время их выполнения.</p>
+        <form id="pilot-start">
+          <div class="field">
+            <label for="invite">Код приглашения</label>
+            <input id="invite" type="text" autocomplete="off" required>
+          </div>
+          <button type="submit" class="button primary">Начать 15-минутное задание</button>
+        </form>
+        <form id="pilot-brief" hidden>
+          <div class="field"><label for="item">Товар</label><input id="item" name="product" required maxlength="200"></div>
+          <div class="field"><label for="buyers">Кто покупает</label><input id="buyers" name="audience" required maxlength="200"></div>
+          <div class="field"><label for="goal">Цель продвижения</label><input id="goal" name="goal" required maxlength="200"></div>
+          <div class="field"><label for="facts">Подтверждённые характеристики и условия</label><input id="facts" name="offer" maxlength="400"></div>
+          <div class="field">
+            <label for="faq-question">Частый вопрос покупателя</label>
+            <input id="faq-question" name="faqQuestion" maxlength="160" placeholder="Например, какие размеры есть?">
+          </div>
+          <div class="field">
+            <label for="faq-answer">Подтверждённый ответ</label>
+            <textarea id="faq-answer" name="faqAnswer" rows="2" maxlength="400" aria-describedby="faq-help"></textarea>
+            <p id="faq-help" class="hint">Оставьте поле пустым, если ответ ещё нужно проверить.</p>
+          </div>
+          <div class="field">
+            <label for="channel">Канал</label>
+            <select id="channel" name="channel" required>
+              <option value="telegram">Telegram</option><option value="vk">ВКонтакте</option><option value="yandex">Яндекс</option>
+            </select>
+          </div>
+          <div class="field"><label for="capacity">Сколько размещений сможете сделать за 14 дней</label><input id="capacity" type="number" name="capacity" min="1" value="3" required></div>
+          <div class="field"><label for="launch-cost">Дополнительные расходы на запуск, ₽</label><input id="launch-cost" name="launchCost" inputmode="decimal" value="0" required></div>
+          <div class="field"><label for="margin">Маржинальный доход с одного заказа, ₽</label><input id="margin" name="margin" inputmode="decimal"></div>
+          <button class="button primary" type="submit">Получить план</button>
+        </form>
+        <p id="pilot-status" class="status" role="status"></p>
+        <p id="pilot-error" class="alert" role="alert" hidden></p>
+      </section>
+      <section class="panel result-panel" aria-labelledby="pilot-result">
+        <h2 id="pilot-result" tabindex="-1">Результат</h2>
+        <p id="pilot-placeholder">Здесь появятся рекомендации по продвижению и текст для публикации.</p>
+        <div id="pilot-plan" hidden>
+          <p id="pilot-strategy" class="text-block"></p>
+          <p id="pilot-case"></p>
+          <p id="pilot-economics"></p>
+          <h3>Действия на 14 дней</h3>
+          <ol id="pilot-actions" class="actions-list"></ol>
+          <h3>Тексты для публикации</h3>
+          <div id="pilot-posts"></div>
+          <p id="pilot-tracking" class="text-block"></p>
+          <form id="pilot-decision" class="plan-section">
+            <h3>Готовы применить план?</h3>
+            <div class="field"><label for="pilot-action">Первое действие</label><select id="pilot-action"></select></div>
+            <div class="field"><label for="pilot-date">Дата действия</label><input id="pilot-date" type="date"></div>
+            <div class="field"><label for="pilot-reason">Что мешает применить план, если есть причина</label><input id="pilot-reason" maxlength="240"></div>
+            <div class="form-actions">
+              <button id="pilot-approve" type="submit" class="button primary">Утвердить план</button>
+              <button id="pilot-reject" type="button" class="button secondary">Пока не готов</button>
+            </div>
+          </form>
+          <p id="pilot-outcome" class="status" role="status"></p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/pilot.mjs"></script>
+  </body>
+</html>

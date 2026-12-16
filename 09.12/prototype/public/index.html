@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>План запуска — рекламный агент</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+    <header class="site-header">
+      <p class="eyebrow">AaaS · Рекламный агент</p>
+      <h1>План запуска</h1>
+      <p class="lead">
+        Закажите у агента стратегию для одного товара. Получите календарь публикаций
+        и расчёт порога окупаемости по вашим вводным.
+      </p>
+    </header>
+
+    <main id="main" class="workspace">
+      <section class="panel form-panel" aria-labelledby="brief-heading">
+        <div class="panel-head">
+          <h2 id="brief-heading">Бриф</h2>
+          <button type="button" class="button secondary" id="fill-example">
+            Заполнить пример
+          </button>
+        </div>
+
+        <form id="brief-form" novalidate>
+          <div class="field">
+            <label for="product">Товар или модель</label>
+            <input
+              id="product"
+              name="product"
+              type="text"
+              autocomplete="off"
+              required
+              aria-describedby="product-error"
+            />
+            <p class="field-error" id="product-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="audience">Аудитория</label>
+            <input
+              id="audience"
+              name="audience"
+              type="text"
+              autocomplete="off"
+              required
+              aria-describedby="audience-error"
+            />
+            <p class="field-error" id="audience-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="goal">Цель</label>
+            <input
+              id="goal"
+              name="goal"
+              type="text"
+              autocomplete="off"
+              required
+              aria-describedby="goal-error"
+            />
+            <p class="field-error" id="goal-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="offer">Подтверждённые характеристики и условия</label>
+            <input id="offer" name="offer" type="text" autocomplete="off" aria-describedby="offer-hint" />
+            <p class="hint" id="offer-hint">Необязательно. Укажите то, что можно пообещать покупателю.</p>
+          </div>
+
+          <div class="field">
+            <label for="channel">Канал</label>
+            <select
+              id="channel"
+              name="channel"
+              required
+              aria-describedby="channel-error"
+            >
+              <option value="">Выберите канал</option>
+              <option value="yandex">Яндекс</option>
+              <option value="telegram">Telegram</option>
+              <option value="vk">VK</option>
+            </select>
+            <p class="field-error" id="channel-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="capacity">Публикаций на 14 дней</label>
+            <input
+              id="capacity"
+              name="capacity"
+              type="number"
+              min="1"
+              step="1"
+              inputmode="numeric"
+              required
+              aria-describedby="capacity-hint capacity-error"
+            />
+            <p class="hint" id="capacity-hint">
+              Сколько публикаций магазин успеет подготовить и разместить.
+            </p>
+            <p class="field-error" id="capacity-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="strategyCost">Стоимость стратегии, ₽</label>
+            <input
+              id="strategyCost"
+              name="strategyCost"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              required
+              aria-describedby="strategyCost-hint strategyCost-error"
+            />
+            <p class="hint" id="strategyCost-hint">
+              Сумма в рублях; копейки можно указать через запятую.
+            </p>
+            <p class="field-error" id="strategyCost-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="launchCost">Дополнительные расходы на запуск, ₽</label>
+            <input
+              id="launchCost"
+              name="launchCost"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              required
+              aria-describedby="launchCost-hint launchCost-error"
+            />
+            <p class="hint" id="launchCost-hint">
+              Например, подготовка макета или платное размещение. Если расходов нет, укажите 0.
+            </p>
+            <p class="field-error" id="launchCost-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="margin">Маржинальный доход с заказа, ₽</label>
+            <input
+              id="margin"
+              name="margin"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              aria-describedby="margin-hint margin-error"
+            />
+            <p class="hint" id="margin-hint">
+              Можно оставить пустым: план будет доступен без расчёта порога окупаемости.
+            </p>
+            <p class="field-error" id="margin-error" hidden></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="button primary" id="build-plan">
+              Собрать стратегию
+            </button>
+          </div>
+
+          <p id="form-status" class="status" role="status" aria-live="polite"></p>
+          <div id="form-error" class="alert" role="alert" hidden></div>
+        </form>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-heading">
+        <div class="panel-head">
+          <h2 id="result-heading" tabindex="-1">План</h2>
+          <div class="result-tools">
+            <span id="mode-badge" class="badge" hidden></span>
+            <button type="button" class="button secondary" id="export-markdown" disabled>
+              Экспорт Markdown
+            </button>
+          </div>
+        </div>
+
+        <p id="result-status" class="status" role="status" aria-live="polite"></p>
+
+        <div id="empty-state" class="empty-state">
+          <p>
+            Заполните бриф и нажмите «Собрать стратегию». После сборки здесь
+            появятся источник, календарь и пример публикации.
+          </p>
+          <p class="hint">
+            Последний план сохраняется в этом браузере и открывается после перезагрузки.
+          </p>
+        </div>
+
+        <div id="plan" data-testid="strategy-result" hidden>
+          <div id="demo-notice" class="notice" role="note" hidden></div>
+
+          <section class="plan-section" aria-labelledby="strategy-heading">
+            <h3 id="strategy-heading">Стратегия</h3>
+            <p id="strategy-text" class="text-block"></p>
+          </section>
+
+          <section class="plan-section" aria-labelledby="case-heading">
+            <h3 id="case-heading">Проверенный кейс</h3>
+            <div id="case-block"></div>
+          </section>
+
+          <section class="plan-section" aria-labelledby="economics-heading">
+            <h3 id="economics-heading">Порог окупаемости</h3>
+            <p id="margin-status" data-testid="margin-status" class="text-block"></p>
+            <div id="break-even" data-testid="break-even" class="break-even" hidden></div>
+          </section>
+
+          <section class="plan-section" aria-labelledby="actions-heading">
+            <h3 id="actions-heading">Действия на 14 дней</h3>
+            <ol id="actions-list" class="actions-list"></ol>
+          </section>
+
+          <section class="plan-section" aria-labelledby="example-heading">
+            <h3 id="example-heading">Пример публикации</h3>
+            <p id="example-post" class="text-block"></p>
+          </section>
+
+          <section class="plan-section" aria-labelledby="tracking-heading">
+            <h3 id="tracking-heading">Как отметить заказы</h3>
+            <p id="tracking" class="text-block"></p>
+          </section>
+
+          <section class="plan-section" aria-labelledby="choose-heading">
+            <h3 id="choose-heading">Первое действие</h3>
+            <div class="action-fields">
+              <div class="field">
+                <label for="firstAction">Первое действие</label>
+                <select id="firstAction" name="firstAction"></select>
+              </div>
+              <div class="field">
+                <label for="actionDate">Дата действия</label>
+                <input id="actionDate" name="actionDate" type="date" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="button primary" id="save-action">
+                Сохранить действие
+              </button>
+            </div>
+            <p id="action-status" class="status" role="status" aria-live="polite"></p>
+            <div id="action-error" class="alert" role="alert" hidden></div>
+            <p
+              id="saved-action"
+              data-testid="saved-action"
+              class="saved-action"
+              hidden
+            ></p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Прототип считает экономику по введённым данным. Публикация, рекламный
+        кабинет и оплата не выполняются.
+      </p>
+    </footer>
+
+    <noscript>
+      <p class="alert">Для работы интерфейса нужен JavaScript.</p>
+    </noscript>
+
+    <script type="module" src="/app.mjs"></script>
+  </body>
+</html>
